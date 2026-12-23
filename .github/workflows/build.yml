@@ -24,13 +24,18 @@ jobs:
       - name: Configurar Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
       - name: Instalar Cordova e compilar APK
         run: |
           npm install -g cordova
           cordova create app_temp com.meuapp.html MeuApp
           cp -r www/* app_temp/www/
           cd app_temp
-          cordova platform add android
+          cordova platform add android@13.0.0
           cordova build android
 
       - name: Disponibilizar APK para download
@@ -38,3 +43,4 @@ jobs:
         with:
           name: MeuAplicativo-APK
           path: app_temp/platforms/android/app/build/outputs/apk/debug/app-debug.apk
+
